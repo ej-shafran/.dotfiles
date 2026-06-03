@@ -128,7 +128,6 @@ return {
       for _, file in ipairs(flat_config_files) do
         if vim.fn.filereadable(root_dir .. "/" .. file) == 1 then
           config.settings.experimental = config.settings.experimental or {}
-          config.settings.experimental.useFlatConfig = true
           break
         end
       end
