@@ -116,6 +116,7 @@ export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
 if command -v starship >/dev/null; then
   eval "$(starship init bash)"
 fi
+export ZK_NOTEBOOK_DIR="$HOME/zettelkasten"
 
 # }}}
 
