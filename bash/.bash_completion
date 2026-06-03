@@ -40,6 +40,7 @@ complete -F _complete_alias glast
 complete -F _complete_alias gsw
 complete -F _complete_alias grs
 
+complete -F _complete_alias kc
 complete -F _complete_alias dk
 complete -F _complete_alias dkc
 

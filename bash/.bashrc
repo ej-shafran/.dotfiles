@@ -157,10 +157,13 @@ alias gmr="git merge"
 alias glast="git commit --amend -C@"
 alias gsw="git switch"
 alias grs="git restore"
+# Kubernetes
+alias kc="kubectl"
 # PNPM
 alias pm="pnpm"
 alias pmc="pnpm -C"
 alias pmi="pnpm install"
+alias pma="pnpm add"
 # Turbo
 alias tb="turbo"
 # Python
