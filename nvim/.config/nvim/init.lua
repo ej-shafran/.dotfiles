@@ -67,6 +67,7 @@ local plugins = vim
     { src = "https://github.com/m00qek/baleia.nvim", version = "v1.3.0" },
     { src = "https://github.com/nvim-lualine/lualine.nvim" },
     { src = "https://github.com/tweekmonster/helpful.vim" },
+    { src = "https://github.com/zk-org/zk-nvim" },
     { src = "https://github.com/ej-shafran/compile-mode.nvim", use_local = "compile-mode.nvim" },
   })
   :filter(function(plugin)
@@ -83,6 +84,9 @@ local plugins = vim
   :totable()
 
 vim.pack.add(plugins)
+
+-- Zettelkasten: notetaking
+require("zk").setup {}
 
 -- Lualine: better statusline
 require("lualine").setup {
@@ -467,6 +471,8 @@ set("n", "<leader>tt", "<cmd>tab term<cr>")
 set("n", "<leader>tw", "<cmd>set wrap!<cr>")
 set("n", "<leader>tf", "<cmd>AutoformatToggle<cr>")
 set("n", "<leader>tF", "<cmd>AutoformatToggle!<cr>")
+set("n", "<leader>z", "<cmd>ZkNew<cr>")
+set("n", "<leader>Z", "<cmd>ZkNotes<cr>")
 
 -- Leader + other
 set({ "n", "v", "x" }, "<leader>.", function()
@@ -496,6 +502,8 @@ set("n", "<leader>\\", "<cmd>e $MYVIMRC<cr>")
 set("n", "<leader><tab>n", "<cmd>tabnew<cr>")
 set("n", "<leader><tab>q", "<cmd>tabclose<cr>")
 set("n", "<leader><tab>o", "<cmd>tabonly<cr>")
+set({ "v", "x" }, "<leader>z", "<esc><cmd>'<,'>ZkNewFromTitleSelection<cr>")
+set({ "v", "x" }, "<leader>Z", "<esc><cmd>'<,'>ZkNewFromContentSelection<cr>")
 
 -- Single characters
 set("n", "-", "<cmd>Oil<cr>")
