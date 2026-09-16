@@ -268,6 +268,7 @@ require("tree-sitter-manager").setup {
 
 -- Mason: install LSP servers
 require("mason").setup {
+  PATH = "append",
   registries = {
     "lua:packages",
     "github:mason-org/mason-registry",
