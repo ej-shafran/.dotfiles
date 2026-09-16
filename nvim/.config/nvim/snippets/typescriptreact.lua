@@ -16,7 +16,8 @@ end
 return {
   s(
     "simple_component",
-    fmta ([[
+    fmta(
+      [[
     interface <comp>Props {
       <>
     }
@@ -27,15 +28,16 @@ return {
       return <>;
     }
     ]],
-    {
-      i(1),
-      i(2),
-      i(3),
-      i(0),
-      comp = f(function()
-        return vim.fn.expand "%:t:r"
-      end),
-    })
+      {
+        i(1),
+        i(2),
+        i(3),
+        i(0),
+        comp = f(function()
+          return vim.fn.expand "%:t:r"
+        end),
+      }
+    )
   ),
 
   s(
@@ -75,7 +77,7 @@ return {
 
       export declare namespace <comp> {
         export interface Props extends React.ComponentProps<<"<>">> {}
-      }}
+      }
 
       export function <comp>({ className, ...rest }: <comp>.Props) {
         return <<<> className={clsx(className, styles.<>)} {...rest} />>;
