@@ -95,6 +95,7 @@ require("lualine").setup {
   sections = { lualine_y = { { "lsp_status", show_name = false } } },
   extensions = { "quickfix", "oil", "mason", require "compile-mode.extensions.lualine" },
 }
+
 -- Oil: file explorer
 require("oil").setup {
   skip_confirm_for_simple_edits = true,
@@ -265,7 +266,7 @@ require("todo-comments").setup {
   },
 }
 
--- Treesitter: syntax highlights + text-objects
+-- Treesitter: syntax highlights
 require("tree-sitter-manager").setup {
   auto_install = true,
   highlight = true,
