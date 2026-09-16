@@ -68,6 +68,7 @@ local plugins = vim
     { src = "https://github.com/nvim-lualine/lualine.nvim" },
     { src = "https://github.com/tweekmonster/helpful.vim" },
     { src = "https://github.com/zk-org/zk-nvim" },
+    { src = "https://github.com/thgrass/tail.nvim" },
     { src = "https://github.com/ej-shafran/compile-mode.nvim", use_local = "compile-mode.nvim" },
   })
   :filter(function(plugin)
@@ -244,6 +245,9 @@ vim.g.compile_mode = {
     },
   },
 }
+
+-- tail.nvim - like tail -f on files
+require("tail").setup {}
 
 -- Highlight TODO comments
 require("todo-comments").setup {
