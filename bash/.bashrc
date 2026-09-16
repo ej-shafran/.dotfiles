@@ -155,11 +155,14 @@ alias gft="git fetch --prune --all"
 alias grb="git rebase"
 alias grbi="git rebase -i -r"
 alias gmr="git merge"
+alias gmru="git merge @{upstream}"
 alias glast="git commit --amend -C@"
 alias gsw="git switch"
 alias grs="git restore"
 # Kubernetes
 alias kc="kubectl"
+# Terraform
+alias tf="terraform"
 # PNPM
 alias pm="pnpm"
 alias pmc="pnpm -C"
