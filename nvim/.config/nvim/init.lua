@@ -28,7 +28,8 @@ vim.opt.ignorecase = true -- Ignore casing
 vim.opt.smartcase = true -- ...unless there's an uppercase
 vim.opt.swapfile = false -- Disable swapfile
 vim.opt.winborder = "rounded" -- Nicer floating windows
-vim.opt.completeopt = { "noselect", "menuone", "fuzzy" } -- Menu for autocompletion, always
+vim.opt.pumborder = "rounded" -- Nicer completion popup
+vim.opt.completeopt = { "noselect", "menuone", "fuzzy", "popup" } -- Menu for autocompletion, always
 vim.opt.clipboard = "unnamedplus" -- Use system clipboard
 vim.opt.showmode = false -- Do not show the mode, Lualine does that for us
 vim.wo.signcolumn = "yes" -- Always keep sign column open
@@ -592,6 +593,7 @@ vim.api.nvim_create_autocmd("ColorScheme", {
     local colors = require "gruber-darker.palette"
 
     hl("GruberDarkerDarkNiagara", { fg = colors.niagara:to_string() })
+    vim.cmd "hi link PmenuBorder FloatBorder"
   end,
 })
 
