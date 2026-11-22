@@ -392,7 +392,18 @@ end, { bang = true })
 vim.api.nvim_create_user_command("LspRestart", function(param)
   vim.lsp.enable(param.args, false)
   vim.lsp.enable(param.args, true)
-end, { nargs = 1 })
+end, {
+  nargs = 1,
+  complete = function()
+    return vim
+      .iter(vim.lsp.get_clients())
+      :map(function(client)
+        return client.name
+      end)
+      :unique()
+      :totable()
+  end,
+})
 
 -- }}}
 
