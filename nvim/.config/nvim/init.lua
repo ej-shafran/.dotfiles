@@ -70,6 +70,7 @@ local plugins = vim
     { src = "https://github.com/tweekmonster/helpful.vim" },
     { src = "https://github.com/zk-org/zk-nvim" },
     { src = "https://github.com/thgrass/tail.nvim" },
+    { src = "https://github.com/pwntester/octo.nvim" },
     { src = "https://github.com/ej-shafran/compile-mode.nvim", use_local = "compile-mode.nvim" },
   })
   :filter(function(plugin)
@@ -86,6 +87,11 @@ local plugins = vim
   :totable()
 
 vim.pack.add(plugins)
+
+-- Octo: GitHub integration
+require("octo").setup {
+  file_panel = { icons = false },
+}
 
 -- Zettelkasten: notetaking
 require("zk").setup {}
