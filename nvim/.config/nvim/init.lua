@@ -170,11 +170,15 @@ require("conform").setup {
 ---@module "compile-mode"
 ---@type CompileModeOpts
 vim.g.compile_mode = {
-  baleia_setup = true,
-  default_command = "",
+  ansi_color = { kind = "render" },
+  ansi_osc = { kind = "render" },
+  default_command = {
+    c = "gcc -o %:r % && ./%:r",
+    ["*"] = "",
+  },
   bang_expansion = true,
   directory_change_matchers = {
-    { regex = [[^> @\?[^@]\+@\S\+ \S\+ \zs\(\S\+\)\ze$]], filename = 1 },
+    { regex = [[pnpm\s\+-C\s\+\zs\(\S\+\)]], filename = 1 },
   },
   error_regexp_table = {
     custom = {
@@ -244,6 +248,21 @@ vim.g.compile_mode = {
       filename = 1,
       row = 2,
       col = 3,
+    },
+    oxlint = {
+      regex = [[\[\([^:]\+\):\(\d\+\):\(\d\+\)\]$]],
+      priority = 2,
+      filename = 1,
+      row = 2,
+      col = 3,
+    },
+    dotnet = {
+      regex = [[^\(.\+\)(\([0-9]\+\),\([0-9]\+\)): \%(error\|warnin\(g\)\) CS[0-9]\+:]],
+      filename = 1,
+      row = 2,
+      col = 3,
+      type = { 4 },
+      priority = 10,
     },
   },
 }
