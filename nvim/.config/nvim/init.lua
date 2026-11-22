@@ -494,6 +494,7 @@ set("n", "<leader>w", "<cmd>write<cr>")
 set("n", "<leader>p", vim.pack.update)
 set("n", "<leader>q", "<cmd>quit<cr>")
 set("n", "<leader>r", "<cmd>Telescope oldfiles<cr>")
+set("n", "<leader>o", "<cmd>Telescope lsp_document_symbols<cr>")
 set("n", "<leader>tb", "<cmd>Gitsigns toggle_current_line_blame<cr>")
 set("n", "<leader>td", function()
   if vim.fn.getcwd() == vim.fn.getcwd(-1, -1) then
