@@ -153,7 +153,7 @@ keybinds clear-defaults=true {
         bind "Alt [" { PreviousSwapLayout; }
         bind "Alt ]" { NextSwapLayout; }
         bind "Ctrl `" { SwitchToMode "locked"; }
-        bind "Alt f" { ToggleFloatingPanes; }
+        bind "Alt `" { ToggleFloatingPanes; }
         bind "Alt i" { MoveTab "left"; }
         bind "Alt n" { NewPane; }
         bind "Alt o" { MoveTab "right"; }
