@@ -1,0 +1,26 @@
+# name: gruber-darker
+# description: Gruber Darker, converted from ~/.config/rex/themes/gruber-darker
+# author: ejshafran
+
+chroma-style = gruvbox
+color-accent = #FFDD33
+color-border = #52494E
+color-normal = #E4E4E4
+color-muted = #52494E
+color-selected-fg = #F4F4FF
+color-selected-bg = #453D41
+color-annotation = #FFDD33
+color-cursor-fg = #FFDD33
+color-cursor-bg = #282828
+color-add-fg = #73D936
+color-add-bg = #1E2E14
+color-remove-fg = #F43841
+color-remove-bg = #3A1A1C
+color-modify-fg = #FFDD33
+color-modify-bg = #3A3418
+color-tree-bg = #181818
+color-diff-bg = #181818
+color-status-fg = #181818
+color-status-bg = #96A6C8
+color-search-fg = #181818
+color-search-bg = #FFDD33
