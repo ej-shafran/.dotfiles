@@ -1,1 +1,3 @@
 theme = gruber-darker
+compact = true
+word-diff = true
