@@ -145,6 +145,15 @@ require("gitsigns").setup {
 }
 
 -- Conform: formatting
+
+local function es_formatter(bufnr)
+  if require("conform").get_formatter_info("oxfmt", bufnr).available then
+    return { "oxfmt" }
+  else
+    return { "prettier" }
+  end
+end
+
 require("conform").setup {
   format_after_save = function(bufnr)
     if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
@@ -156,17 +165,17 @@ require("conform").setup {
   formatters_by_ft = {
     lua = { "stylua" },
     c = { "clang-format" },
-    typescript = { "oxfmt", "prettierd", "prettier" },
-    javascript = { "oxfmt", "prettierd", "prettier" },
-    html = { "oxfmt", "prettierd", "prettier" },
-    css = { "oxfmt", "prettierd", "prettier" },
-    scss = { "oxfmt", "prettierd", "prettier" },
-    markdown = { "oxfmt", "prettierd", "prettier" },
-    json = { "oxfmt", "prettierd", "prettier" },
-    jsonc = { "oxfmt", "prettierd", "prettier" },
-    yaml = { "oxfmt", "prettierd", "prettier" },
-    javascriptreact = { "oxfmt", "prettierd", "prettier" },
-    typescriptreact = { "oxfmt", "prettierd", "prettier" },
+    typescript = es_formatter,
+    javascript = es_formatter,
+    html = es_formatter,
+    css = es_formatter,
+    scss = es_formatter,
+    markdown = es_formatter,
+    json = es_formatter,
+    jsonc = es_formatter,
+    yaml = es_formatter,
+    javascriptreact = es_formatter,
+    typescriptreact = es_formatter,
     go = { "gofmt" },
     python = { "black" },
     kotlin = { "ktlint" },
