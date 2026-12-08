@@ -21,6 +21,9 @@
 ;; Start in fullscreen
 (add-hook 'window-setup-hook 'toggle-frame-fullscreen t)
 
+;; Shut up annoying warning
+(add-to-list 'warning-suppress-types '(files missing-lexbind-cookie))
+
 ;; Setup packages
 (require 'package)
 (add-to-list 'package-archives
