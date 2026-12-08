@@ -279,6 +279,11 @@ vim.g.compile_mode = {
       type = { 4 },
       priority = 10,
     },
+    terraform = {
+      regex = [[on \(.\+\) line \([0-9]\+\), in module "[^"]\+"]],
+      filename = 1,
+      row = 2,
+    },
   },
 }
 
