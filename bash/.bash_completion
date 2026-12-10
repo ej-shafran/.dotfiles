@@ -41,8 +41,48 @@ complete -F _complete_alias gsw
 complete -F _complete_alias grs
 
 complete -F _complete_alias kc
-complete -F _complete_alias tf
 complete -F _complete_alias dk
 complete -F _complete_alias dkc
 
 complete -F _complete_alias v
+
+# {{{ External completers
+
+# Commands that complete by running an external program (`complete -C`).
+# Calling it from a function instead lets other tools, like fzf, wrap it.
+declare -A _ext_completers=(
+  [terraform]=terraform
+  [tf]=terraform
+  [aws]=aws_completer
+)
+_ext_completer() {
+  mapfile -t COMPREPLY < <(COMP_LINE="$COMP_LINE" COMP_POINT="$COMP_POINT" command "${_ext_completers[$1]}" "$@" 2>/dev/null)
+}
+for _cmd in "${!_ext_completers[@]}"; do
+  command -v "${_ext_completers[$_cmd]}" >/dev/null && complete -F _ext_completer "$_cmd"
+done
+unset _cmd
+
+# }}}
+
+# {{{ fzf
+
+# Give fzf's `**` trigger to every completion registered so far.
+# fzf only wraps its own list of commands and ones with no completion yet.
+# Call this at the end of .bashrc, after fzf and everything else is set up.
+_fzf_wrap_completions() {
+  command -v _fzf_setup_completion >/dev/null || return
+  # Load the completion of every command an alias completes as (see complete_alias
+  # above), so the alias goes through fzf's wrapper, the way git's aliases do
+  local alias target
+  for alias in $(complete -p | awk '/ -F _complete_alias /{print $NF}'); do
+    target=${BASH_ALIASES[$alias]%% *}
+    [[ $target ]] && ! complete -p "$target" &>/dev/null && _comp_load "$target"
+  done
+  # Skip aliases, which use the real command's completion, and zoxide's cd
+  # shellcheck disable=SC2046
+  _fzf_setup_completion path $(complete -p | awk '/ -F / && !/ -F (_fzf_|_complete_alias|__zoxide)/ && $NF != "'"''"'" {print $NF}')
+  _fzf_setup_completion dir cd
+}
+
+# }}}

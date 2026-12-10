@@ -246,4 +246,7 @@ githubraw() {
 
 # }}}
 
+# Must run last: wraps every completion registered above
+declare -F _fzf_wrap_completions >/dev/null && _fzf_wrap_completions
+
 # vim: foldmethod=marker
