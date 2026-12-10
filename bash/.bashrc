@@ -117,6 +117,8 @@ if command -v starship >/dev/null; then
   eval "$(starship init bash)"
 fi
 export ZK_NOTEBOOK_DIR="$HOME/zettelkasten"
+# `tenv` - install the Terraform version a project requires on first use
+export TENV_AUTO_INSTALL=true
 
 # }}}
 
