@@ -622,6 +622,9 @@ set("n", "]c", function()
   return "<Ignore>"
 end)
 set("n", "gd", "<cmd>Telescope lsp_definitions<cr>")
+set("n", "gD", function()
+  require("telescope.builtin").lsp_definitions { reuse_win = true }
+end)
 set("n", "grr", "<cmd>Telescope lsp_references<cr>")
 
 -- }}}
